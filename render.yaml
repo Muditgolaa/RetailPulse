@@ -6,7 +6,7 @@ services:
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
-    healthCheckPath: /api/health
+    healthCheckPath: /api/health/live # no database query, so Neon can sleep between visitors
     autoDeploy: true
     envVars:
       - key: DATABASE_URL
