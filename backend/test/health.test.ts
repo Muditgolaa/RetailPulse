@@ -21,6 +21,14 @@ describe("GET /api/health", () => {
     expect(res.body).toMatchObject({ status: "degraded", database: "down" });
   });
 
+  it("answers the liveness check without querying the database", async () => {
+    vi.mocked(isDatabaseUp).mockClear();
+    const res = await request(app).get("/api/health/live");
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({ status: "ok" });
+    expect(isDatabaseUp).not.toHaveBeenCalled();
+  });
+
   it("returns JSON 404 for unknown API routes", async () => {
     const res = await request(app).get("/api/nope");
     expect(res.status).toBe(404);

@@ -34,6 +34,6 @@ COPY --from=frontend --chown=node:node /app/frontend/dist /app/frontend/dist
 USER node
 EXPOSE 4000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s \
-  CMD node -e "fetch('http://localhost:' + process.env.PORT + '/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+  CMD node -e "fetch('http://localhost:' + process.env.PORT + '/api/health/live').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
 # Applies pending migrations (safe to repeat), then starts the server.
 CMD ["npm", "run", "start:prod"]

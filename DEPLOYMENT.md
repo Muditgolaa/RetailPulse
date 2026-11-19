@@ -84,7 +84,8 @@ If your email account already existed before you added it to `ADMIN_EMAILS`, jus
 
 ## Things to know
 
-- **Cold starts:** Render's free tier sleeps after 15 minutes without traffic. The first request after that takes about a minute.
+- **Cold starts:** Render's free tier sleeps after 15 minutes without traffic. The first request after that takes about a minute. To keep it awake, point an uptime monitor (e.g. UptimeRobot, every 5 minutes) at `/api/health/live`.
+- **Neon compute hours:** Neon's free plan allows 100 compute-hours a month and sleeps after 5 idle minutes. Never ping `/api/health` on a schedule: it queries the database, keeps Neon awake around the clock and uses the month's allowance in about two weeks. When the limit is reached, the database stops and the site hangs on start until the allowance resets.
 - **Memory:** the container uses about 200 MB after loading the embedding model, within the free tier's 512 MB.
 - **Demo data:** the 14-day sales history is relative to the day you seed. Re-run `npm run db:seed` (step 2) to refresh the inventory numbers. This also resets orders and tickets.
 - **Groq limits:** the free Groq tier limits requests per minute. The app also limits each user to 10 AI requests a minute, and the demo accounts are shared by every visitor.

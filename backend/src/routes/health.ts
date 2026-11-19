@@ -13,6 +13,12 @@ healthRouter.get("/", async (_req, res) => {
   });
 });
 
+// Liveness only: never touches the database. Uptime pings and Render's health check use this, so they keep the
+// server awake without keeping Neon awake too (Neon's free compute hours run out if it never sleeps).
+healthRouter.get("/live", (_req, res) => {
+  res.json({ status: "ok", timestamp: new Date().toISOString() });
+});
+
 // AI provider connectivity (model list only, no tokens spent). Cached so it can't be used to hammer Groq.
 const AI_CACHE_MS = 60_000;
 let cached: { at: number; value: AiHealth } | null = null;
