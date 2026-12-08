@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router";
 import MockBanner from "../components/ui/MockBanner";
 import StoreSelect from "../components/StoreSelect";
+import ThemeToggle from "../components/ThemeToggle";
 import { cartCount, useCart } from "../store/cart";
 import { useAuth } from "../store/auth";
 import { capitalize } from "../lib/format";
@@ -26,7 +27,7 @@ export default function CustomerLayout() {
   return (
     <div className="min-h-screen bg-ivory">
       <MockBanner />
-      <header className="border-b border-line">
+      <header className="sticky top-0 z-30 border-b border-line bg-ivory/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 pt-4 sm:px-6">
           <Link to="/" className="shrink-0 font-display text-2xl tracking-tight">
             RetailPulse<span className="ml-1 align-super font-sans text-[0.6rem] font-semibold tracking-widest text-forest">AI</span>
@@ -42,6 +43,9 @@ export default function CustomerLayout() {
             <NavLink to="/account" className={({ isActive }) => `text-sm ${isActive ? "text-ink" : "text-ink-soft hover:text-ink"}`}>
               Account
             </NavLink>
+            <div className="hidden md:block">
+              <ThemeToggle />
+            </div>
             <button
               onClick={() => {
                 signOut();
@@ -54,8 +58,10 @@ export default function CustomerLayout() {
           </div>
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 pt-3 sm:px-6 md:hidden">
+        {/* Phones: the store picker and theme switch get their own row, so the top row fits. */}
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 pt-3 sm:px-6 md:hidden">
           <StoreSelect id="header-store-mobile" />
+          <ThemeToggle />
         </div>
 
         <nav className="no-scrollbar mx-auto mt-1 flex max-w-7xl gap-6 overflow-x-auto px-4 sm:px-6" aria-label="Main">

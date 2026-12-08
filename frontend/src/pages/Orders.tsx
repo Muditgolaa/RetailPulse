@@ -69,7 +69,7 @@ function OrderCard({ order, onChanged }: { order: Order; onChanged: () => void }
   }
 
   return (
-    <li className="rounded-lg border border-line bg-white/60 p-5">
+    <li className="rounded-lg border border-line bg-surface/60 p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="font-display text-lg">{order.code}</p>

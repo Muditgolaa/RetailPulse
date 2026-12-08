@@ -34,7 +34,7 @@ export default function DemoAccess({ onPick }: { onPick: (account: Account) => P
             disabled={Boolean(busy)}
             aria-busy={busy === a.account}
             aria-label={`Demo sign-in as ${a.title.toLowerCase()} (${a.detail})`}
-            className="flex items-center gap-3 rounded-md border border-line bg-white px-3 py-2.5 text-left transition-colors hover:border-forest hover:bg-white/80 disabled:opacity-60"
+            className="flex items-center gap-3 rounded-md border border-line bg-surface px-3 py-2.5 text-left transition-colors hover:border-forest hover:bg-surface/80 disabled:opacity-60"
           >
             {busy === a.account ? (
               <span className="size-5 shrink-0 animate-spin rounded-full border-2 border-forest border-r-transparent" aria-hidden />

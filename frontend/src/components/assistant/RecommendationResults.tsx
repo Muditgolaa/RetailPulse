@@ -65,7 +65,7 @@ function RecommendationCard({ rec, best, compact }: { rec: Recommendation; best:
   const out = rec.availability === "OUT_OF_STOCK";
 
   return (
-    <li className="flex gap-4 rounded-lg border border-line bg-white/70 p-4">
+    <li className="flex gap-4 rounded-lg border border-line bg-surface/70 p-4">
       <Link to={`/products/${rec.productId}`} className="shrink-0 overflow-hidden rounded-md">
         <ProductVisual product={product} className={compact ? "size-20" : "size-24"} />
       </Link>

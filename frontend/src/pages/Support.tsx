@@ -76,7 +76,7 @@ export default function Support() {
         ) : tickets.data.length === 0 ? (
           <EmptyState title="No tickets" message="If the assistant opens a ticket for you, it appears here with its status." />
         ) : (
-          <ul className="divide-y divide-line rounded-lg border border-line bg-white/60">
+          <ul className="divide-y divide-line rounded-lg border border-line bg-surface/60">
             {tickets.data.map((t) => (
               <li key={t.id} className="flex flex-wrap items-start justify-between gap-3 px-4 py-3">
                 <div className="min-w-0">
@@ -106,7 +106,7 @@ function ChatMessage({ message: m }: { message: Message }) {
           {m.toolsUsed.map((t, i) => <li key={i} className="rounded bg-ivory-deep px-2 py-0.5 text-xs text-ink-soft">{t.summary}</li>)}
         </ul>
       )}
-      <p className={`whitespace-pre-line rounded-lg border px-4 py-2.5 ${m.failed ? "border-danger/25 bg-danger-soft text-danger" : "border-line bg-white/70"}`}>
+      <p className={`whitespace-pre-line rounded-lg border px-4 py-2.5 ${m.failed ? "border-danger/25 bg-danger-soft text-danger" : "border-line bg-surface/70"}`}>
         {m.content}
       </p>
       {m.ticket && (

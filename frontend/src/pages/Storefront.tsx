@@ -4,6 +4,8 @@ import ProductCard, { ProductCardSkeleton } from "../components/storefront/Produ
 import RecommendDrawer from "../components/assistant/RecommendDrawer";
 import Pagination from "../components/storefront/Pagination";
 import Button from "../components/ui/Button";
+import BlurText from "../components/bits/BlurText";
+import HeroAurora from "../components/HeroAurora";
 import { EmptyState, ErrorState } from "../components/ui/States";
 import { useStoreName } from "../components/StoreSelect";
 import { getFacets, listProducts } from "../api/catalog";
@@ -55,12 +57,20 @@ export default function Storefront() {
 
   return (
     <div className="flex flex-col gap-10">
-      <section className="grid gap-8 border-b border-line pb-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+      <section className="relative isolate grid gap-8 overflow-hidden rounded-2xl border border-line px-6 py-10 sm:px-10 sm:py-14 grid-cols-1 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <HeroAurora />
         <div>
           <p className="text-xs uppercase tracking-[0.18em] text-forest">{storeName || "NovaMart"}</p>
-          <h1 className="mt-3 max-w-xl font-display text-4xl leading-[1.08] tracking-tight text-balance sm:text-5xl">
-            Find the right thing, in stock near you.
-          </h1>
+          {/* BlurText draws a <p>, which can't sit inside an <h1>, so this div is the heading for screen readers. */}
+          <div role="heading" aria-level={1} className="mt-3 max-w-xl">
+            <BlurText
+              text="Find the right thing, in stock near you."
+              animateBy="words"
+              trigger="load"
+              delay={70}
+              className="font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl"
+            />
+          </div>
         </div>
         <div className="flex flex-col gap-3">
           <form
@@ -77,7 +87,7 @@ export default function Storefront() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search laptops, phones, brands…"
-              className="h-12 min-w-0 flex-1 rounded-md border border-line bg-white px-4 text-base placeholder:text-ink-soft/70"
+              className="h-12 min-w-0 flex-1 rounded-md border border-line bg-surface px-4 text-base placeholder:text-ink-soft/70"
             />
             <Button type="submit" size="lg">Search</Button>
           </form>
@@ -120,12 +130,12 @@ export default function Storefront() {
             In stock at this store
           </label>
           <label htmlFor="brand-filter" className="sr-only">Brand</label>
-          <select id="brand-filter" value={brand} onChange={(e) => update({ brand: e.target.value })} className="h-9 rounded-md border border-line bg-white px-2">
+          <select id="brand-filter" value={brand} onChange={(e) => update({ brand: e.target.value })} className="h-9 rounded-md border border-line bg-surface px-2">
             <option value="">All brands</option>
             {facets?.brands.map((b) => <option key={b} value={b}>{b}</option>)}
           </select>
           <label htmlFor="sort" className="sr-only">Sort by</label>
-          <select id="sort" value={sort} onChange={(e) => update({ sort: e.target.value })} className="h-9 rounded-md border border-line bg-white px-2">
+          <select id="sort" value={sort} onChange={(e) => update({ sort: e.target.value })} className="h-9 rounded-md border border-line bg-surface px-2">
             {SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
           {hasFilters && (

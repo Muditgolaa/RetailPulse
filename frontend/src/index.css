@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
-/* Shared brand tokens. Storefront = ivory/ink/forest; Operations = dark slate with emerald/lime status. */
+/* Shared brand tokens. Storefront = ivory/ink/forest (light) or ink/emerald (dark, see below);
+   Operations = dark slate with emerald/lime status in both themes. */
 @theme {
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
 
   --color-ivory: #f8f5ee;
+  --color-surface: #ffffff; /* inputs, cards and panels that sit on the page */
   --color-ivory-deep: #efe9dc;
   --color-ink: #17191a;
   --color-ink-soft: #5b5f5c;
@@ -31,9 +33,28 @@
   --color-ops-red: #f87171;
 }
 
+/* Dark premium theme: the same token names with new values, so every page switches without class changes.
+   Set by <html data-theme="dark"> (see store/theme.ts and the script in index.html). */
+:root[data-theme="dark"] {
+  color-scheme: dark; /* native selects, checkboxes and scrollbars follow */
+  --color-ivory: #0a0d0c;
+  --color-ivory-deep: #151c19;
+  --color-surface: #111715;
+  --color-ink: #ecf2ee;
+  --color-ink-soft: #9aa69f;
+  --color-line: #24302b;
+  --color-forest: #3ddc97;
+  --color-forest-deep: #7cebbd;
+  --color-forest-soft: #0f2a1e;
+  --color-amber: #f5b84a;
+  --color-amber-soft: #2a2110;
+  --color-danger: #f87171;
+  --color-danger-soft: #2c1616;
+}
+
 @layer base {
   body {
-    @apply bg-ivory font-sans text-ink antialiased;
+    @apply bg-ivory font-sans text-ink antialiased transition-colors duration-300;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-forest;

@@ -28,10 +28,10 @@ export default function HealthPage() {
   const dbUp = state.data?.database === "up";
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-16 text-slate-900">
-      <div className="mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <main className="min-h-screen bg-ivory px-4 py-16 text-ink">
+      <div className="mx-auto max-w-md rounded-xl border border-line bg-surface p-6 shadow-sm">
         <h1 className="text-2xl font-bold">RetailPulse AI</h1>
-        <p className="mt-1 text-sm text-slate-500">System status</p>
+        <p className="mt-1 text-sm text-ink-soft">System status</p>
 
         <ul className="mt-6 space-y-3">
           <StatusRow label="Backend API" loading={state.loading} ok={backendUp} />
@@ -39,14 +39,14 @@ export default function HealthPage() {
         </ul>
 
         {state.error && !backendUp && (
-          <p className="mt-4 text-sm text-red-600">
+          <p className="mt-4 text-sm text-danger">
             Could not reach the backend ({state.error}). Is it running on port 4000?
           </p>
         )}
 
         <button
           onClick={check}
-          className="mt-6 rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+          className="mt-6 rounded-md bg-forest px-4 py-2 text-sm font-medium text-ivory hover:bg-forest-deep"
         >
           Check again
         </button>
@@ -57,7 +57,7 @@ export default function HealthPage() {
 
 function StatusRow({ label, loading, ok }: { label: string; loading: boolean; ok: boolean }) {
   const text = loading ? "Checking…" : ok ? "Connected" : "Not connected";
-  const color = loading ? "bg-slate-100 text-slate-600" : ok ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800";
+  const color = loading ? "bg-ivory-deep text-ink-soft" : ok ? "bg-forest-soft text-forest" : "bg-danger-soft text-danger";
   return (
     <li className="flex items-center justify-between">
       <span>{label}</span>

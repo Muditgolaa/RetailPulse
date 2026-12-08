@@ -1,14 +1,25 @@
 // Drawn product artwork per category (the catalogue has no photos yet). Line drawings on a tinted plate.
 // Each category has three close plate tints; the SKU picks one so neighbouring cards don't look identical.
 import type { SVGProps } from "react";
+import { useTheme } from "../../store/theme";
 import type { ProductSummary } from "../../types";
 
-const looks: Record<string, { bg: string[]; ink: string }> = {
+type Look = { bg: string[]; ink: string };
+
+const light: Record<string, Look> = {
   Laptops: { bg: ["#e6e1d4", "#dfe1d8", "#e9e4da"], ink: "#2b3a33" },
   Mobiles: { bg: ["#dfe6df", "#e4e8de", "#d9e3dc"], ink: "#1f4d3a" },
   Appliances: { bg: ["#ece4d6", "#e8e2d8", "#efe6d3"], ink: "#4a3f2e" },
   "TV & Audio": { bg: ["#e2e2dc", "#e6e3da", "#dde0db"], ink: "#24282a" },
   Accessories: { bg: ["#e9e3dc", "#ebe5d9", "#e4e0da"], ink: "#3d3530" },
+};
+// Dark theme: deep tinted plates with a brighter line per category.
+const dark: Record<string, Look> = {
+  Laptops: { bg: ["#151d19", "#171d1a", "#131b17"], ink: "#8fdcb8" },
+  Mobiles: { bg: ["#0f2119", "#112018", "#0e231a"], ink: "#3ddc97" },
+  Appliances: { bg: ["#211c14", "#1f1a13", "#231e15"], ink: "#f5b84a" },
+  "TV & Audio": { bg: ["#181b1f", "#1a1c21", "#16191d"], ink: "#c8d2cc" },
+  Accessories: { bg: ["#1f1918", "#1e1a17", "#1c1918"], ink: "#e8b99c" },
 };
 const tintFor = (sku = "") => [...sku].reduce((n, c) => n + c.charCodeAt(0), 0) % 3;
 
@@ -60,6 +71,7 @@ function Drawing({ category, ink }: { category: string; ink: string }) {
 type ProductVisualProps = { product: Pick<ProductSummary, "sku" | "brand" | "category">; className?: string };
 
 export default function ProductVisual({ product, className = "" }: ProductVisualProps) {
+  const looks = useTheme((s) => s.theme) === "dark" ? dark : light;
   const look = looks[product.category] ?? looks.Accessories;
   return (
     <div className={`relative overflow-hidden ${className}`} style={{ backgroundColor: look.bg[tintFor(product.sku)] }}>

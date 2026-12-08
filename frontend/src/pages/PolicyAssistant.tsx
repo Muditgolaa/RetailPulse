@@ -83,7 +83,7 @@ function PolicyAnswer({ result: r, question }: { result: AskResponse; question: 
 
   const evidence = EVIDENCE[r.confidence];
   return (
-    <article className="flex flex-col gap-4 rounded-lg border border-line bg-white/70 p-5" aria-live="polite">
+    <article className="flex flex-col gap-4 rounded-lg border border-line bg-surface/70 p-5" aria-live="polite">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <p className="text-sm text-ink-soft">{question}</p>
         {r.status === "ANSWERED" && (

@@ -64,7 +64,7 @@ function MembershipDetails({ membership }: { membership: Membership }) {
   const progress = next ? Math.min(100, Math.round((spentLast12Months / next.minSpend) * 100)) : 100;
 
   return (
-    <section className="flex flex-col gap-6 rounded-lg border border-line bg-white/60 p-6">
+    <section className="flex flex-col gap-6 rounded-lg border border-line bg-surface/60 p-6">
       <div>
         <h2 className="font-display text-2xl">{capitalize(tier)} membership</h2>
         <p className="mt-1 text-sm text-ink-soft">
@@ -148,7 +148,7 @@ function PreferencesForm({ user, stores, brands }: { user: User | null; stores: 
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-8 rounded-lg border border-line bg-white/60 p-6">
+    <form onSubmit={submit} className="flex flex-col gap-8 rounded-lg border border-line bg-surface/60 p-6">
       <div>
         <h2 className="font-display text-2xl">Shopping preferences</h2>
         <p className="mt-1 text-sm text-ink-soft">
@@ -158,7 +158,7 @@ function PreferencesForm({ user, stores, brands }: { user: User | null; stores: 
 
       <label className="flex flex-col gap-1.5 text-sm">
         Home store
-        <select id="pref-store" value={storeId} onChange={(e) => setStore(e.target.value === "" ? "" : Number(e.target.value))} className="h-11 rounded-md border border-line bg-white px-3 text-base">
+        <select id="pref-store" value={storeId} onChange={(e) => setStore(e.target.value === "" ? "" : Number(e.target.value))} className="h-11 rounded-md border border-line bg-surface px-3 text-base">
           <option value="">No preference</option>
           {stores.map((s) => <option key={s.id} value={s.id}>{s.code} · {s.name}, {s.city}</option>)}
         </select>
@@ -176,7 +176,7 @@ function PreferencesForm({ user, stores, brands }: { user: User | null; stores: 
           value={budget}
           onChange={(e) => setBudget(e.target.value === "" ? "" : Number(e.target.value))}
           placeholder="e.g. 80000"
-          className="h-11 rounded-md border border-line bg-white px-3 text-base"
+          className="h-11 rounded-md border border-line bg-surface px-3 text-base"
         />
         <span className="text-xs text-ink-soft">Leave empty for no budget.</span>
       </label>
