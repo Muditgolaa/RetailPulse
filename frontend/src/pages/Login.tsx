@@ -2,6 +2,8 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router";
 import Button from "../components/ui/Button";
 import DemoAccess from "../components/DemoAccess";
+import HeroAurora from "../components/HeroAurora";
+import ThemeToggle from "../components/ThemeToggle";
 import { errorMessage, httpStatus } from "../api/client";
 import { getSiteSettings } from "../api/admin";
 import { demoLogin, login, register } from "../api/shop";
@@ -10,7 +12,7 @@ import { useShop } from "../store/shop";
 import type { SiteSettings, User } from "../types";
 
 type Mode = "signin" | "signup";
-const input = "h-11 rounded-md border border-line bg-white px-3 text-base";
+const input = "h-11 rounded-md border border-line bg-surface px-3 text-base";
 
 export default function Login() {
   const { user, signIn } = useAuth();
@@ -79,18 +81,22 @@ export default function Login() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <section className="flex flex-col justify-between bg-forest px-8 py-10 text-ivory sm:px-12 lg:py-14">
+      <section className="relative isolate flex flex-col justify-between overflow-hidden bg-[#08130e] px-8 py-10 text-[#eef3ef] sm:px-12 lg:py-14">
+        <HeroAurora tone="dark" />
         <p className="font-display text-2xl">RetailPulse<span className="ml-1 align-super font-sans text-[0.6rem] font-semibold tracking-widest">AI</span></p>
         <div className="my-16 max-w-md lg:my-0">
           <h1 className="font-display text-4xl leading-tight text-balance sm:text-5xl">Shopping and store operations for NovaMart.</h1>
-          <p className="mt-4 text-ivory/75">
+          <p className="mt-4 text-[#eef3ef]/75">
             Customers find products in stock nearby and get answers backed by store policy. Managers see what needs restocking and approve every change.
           </p>
         </div>
-        <p className="text-sm text-ivory/60">Delhi · Gurugram · Noida · Faridabad</p>
+        <p className="text-sm text-[#eef3ef]/60">Delhi · Gurugram · Noida · Faridabad</p>
       </section>
 
-      <section className="flex items-center justify-center px-6 py-12">
+      <section className="relative flex items-center justify-center px-6 py-12">
+        <div className="absolute right-4 top-4">
+          <ThemeToggle />
+        </div>
         <div className="w-full max-w-sm">
           <h2 className="font-display text-3xl">{signup ? "Create your account" : "Welcome back"}</h2>
           <p className="mt-1 text-sm text-ink-soft">

@@ -102,7 +102,7 @@ export default function Cart() {
           ))}
         </ul>
 
-        <aside className="h-fit rounded-lg border border-line bg-white/60 p-6">
+        <aside className="h-fit rounded-lg border border-line bg-surface/60 p-6">
           <h2 className="font-display text-xl">Checkout</h2>
           <fieldset className="mt-4 flex flex-col gap-2 text-sm">
             <legend className="mb-2 text-ink-soft">How would you like it?</legend>

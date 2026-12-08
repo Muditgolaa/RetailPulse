@@ -26,7 +26,7 @@ export default function AskBox({ id, label, placeholder, examples, initial = "",
           e.preventDefault();
           submit(text);
         }}
-        className="flex flex-col gap-3 rounded-lg border border-line bg-white p-3 sm:flex-row sm:items-end"
+        className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-3 sm:flex-row sm:items-end"
       >
         <label htmlFor={id} className="sr-only">{label}</label>
         <textarea

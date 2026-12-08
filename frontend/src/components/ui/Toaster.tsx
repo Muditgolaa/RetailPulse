@@ -14,7 +14,7 @@ export default function Toaster() {
         <div
           key={t.id}
           role={t.tone === "error" ? "alert" : "status"}
-          className={`pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-md border border-line border-l-4 bg-white px-4 py-3 text-ink shadow-lg ${tones[t.tone]}`}
+          className={`pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-md border border-line border-l-4 bg-surface px-4 py-3 text-ink shadow-lg ${tones[t.tone]}`}
         >
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold">{t.title}</p>

@@ -64,7 +64,7 @@ export default function ProductDetail() {
 
           <p className="tabular text-3xl font-semibold">{formatPrice(product.price)}</p>
 
-          <div className="rounded-lg border border-line bg-white/50 p-4">
+          <div className="rounded-lg border border-line bg-surface/50 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-sm">At <strong>{here?.storeName ?? "your store"}</strong></span>
               <StockBadge availability={here} />

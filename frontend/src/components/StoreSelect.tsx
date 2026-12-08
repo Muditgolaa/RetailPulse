@@ -15,7 +15,7 @@ export default function StoreSelect({ dark = false, id = "store-select" }) {
 
   const style = dark
     ? "border-ops-line bg-ops-panel text-ops-text"
-    : "border-line bg-white/60 text-ink";
+    : "border-line bg-surface/60 text-ink";
 
   return (
     <label htmlFor={id} className="flex items-center gap-2 text-sm">

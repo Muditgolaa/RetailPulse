@@ -5,7 +5,7 @@ type QtyStepperProps = { value: number; onChange: (qty: number) => void; label?:
 export default function QtyStepper({ value, onChange, label = "Quantity" }: QtyStepperProps) {
   const btn = "inline-flex size-9 items-center justify-center text-lg hover:bg-ivory-deep disabled:opacity-30";
   return (
-    <div className="inline-flex items-center rounded-md border border-line bg-white" role="group" aria-label={label}>
+    <div className="inline-flex items-center rounded-md border border-line bg-surface" role="group" aria-label={label}>
       <button type="button" className={btn} onClick={() => onChange(value - 1)} disabled={value <= 1} aria-label="Decrease quantity">
         −
       </button>
