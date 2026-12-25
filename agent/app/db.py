@@ -14,10 +14,16 @@ async def fetch_all(sql: str, params: tuple[Any, ...] = ()) -> list[dict[str, An
         return await cursor.fetchall()
 
 
+class WriteConflict(Exception):
+    """A write matched no row, because someone else changed it first."""
+
 
 async def execute_all(statements: list[tuple[str, tuple[Any, ...]]]) -> None:
-    """Runs several writes in one transaction: they all succeed, or none of them do."""
+    """Runs several writes in one transaction: they all succeed, or none of them do.
+    Every statement must change a row; if one matches nothing, everything is rolled back with WriteConflict."""
     async with await psycopg.AsyncConnection.connect(get_settings().database_url) as conn:
         async with conn.transaction():
             for sql, params in statements:
-                await conn.execute(sql, params)
+                cursor = await conn.execute(sql, params)
+                if cursor.rowcount == 0:
+                    raise WriteConflict

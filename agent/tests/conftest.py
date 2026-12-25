@@ -47,7 +47,7 @@ def call_tool(name: str, args: dict, call_id: str = "call_1") -> AIMessage:
 # One stock row as the database would return it: P302 at DEL01, selling 1 a day with 3 left.
 P302_DEL01 = {
     "sku": "P302", "name": "Samsung 253 L Double Door Refrigerator", "store": "DEL01",
-    "onHand": 3, "reserved": 0, "incomingQty": 0, "reorderPoint": 6, "safetyStock": 2, "leadTimeDays": 10, "sold": 14,
+    "onHand": 3, "reserved": 0, "incomingQty": 0, "reorderPoint": 6, "safetyStock": 2, "leadTimeDays": 10, "sold": 14, "version": 7,
 }
 
 

@@ -1,12 +1,17 @@
 """Human in the loop: propose_reorder pauses the graph until a manager approves or rejects it."""
+import asyncio
+
+import httpx
 from fastapi.testclient import TestClient
 from langchain_core.messages import ToolMessage
 
+import app.tools
 from app.config import Settings, get_settings
-from app.main import app, checkpointer
+from app.db import WriteConflict
+from app.main import app as api, checkpointer
 from tests.conftest import P302_DEL01, call_tool, reply
 
-client = TestClient(app)
+client = TestClient(api)
 
 PROPOSE = call_tool("propose_reorder", {"sku": "P302", "store_code": "DEL01"})
 
@@ -46,7 +51,7 @@ def test_approving_places_the_order_and_the_agent_continues(use_model, fake_db, 
     assert res.json()["tools_used"] == ["propose_reorder"]
     assert '"status": "APPROVED"' in tool_results("t-approve")[-1].content
     [transaction] = fake_db.writes  # one transaction: the stock update and the audit row together
-    assert transaction[0][1] == (16, "P302", "DEL01")
+    assert transaction[0][1] == (16, "P302", "DEL01", 7)  # 7: only if the stock row is still the version we read
     assert "audit_logs" in transaction[1][0]
 
 
@@ -71,6 +76,35 @@ def test_a_proposal_can_only_be_decided_once(use_model, fake_db, manager_key):
     again = client.post("/approve", json={"thread_id": "t-twice", "approved": True}, headers=manager_key)
 
     assert again.status_code == 409
+    assert len(fake_db.writes) == 1  # ordered once, not twice
+
+
+def test_two_approvals_at_the_same_moment_order_once(use_model, fake_db, manager_key, monkeypatch):
+    fake_db.rows = [P302_DEL01]
+    use_model(PROPOSE, reply("Approved."), reply("Approved."))
+    propose("t-race")
+    both_have_read = asyncio.Barrier(2)
+    used_versions = set()
+
+    async def write_like_postgres(statements):
+        """Holds both requests until each has read the stock, then lets a version be used only once."""
+        await both_have_read.wait()
+        version = statements[0][1][-1]
+        if version in used_versions:
+            raise WriteConflict
+        used_versions.add(version)
+        fake_db.writes.append(statements)
+
+    monkeypatch.setattr(app.tools, "execute_all", write_like_postgres)
+
+    async def approve_twice():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=api), base_url="http://test") as http:
+            body = {"thread_id": "t-race", "approved": True}
+            return await asyncio.gather(*[http.post("/approve", json=body, headers=manager_key) for _ in range(2)])
+
+    responses = asyncio.run(approve_twice())
+
+    assert sorted(r.status_code for r in responses) == [200, 409]
     assert len(fake_db.writes) == 1  # ordered once, not twice
 
 
@@ -111,7 +145,7 @@ def test_approving_needs_the_manager_key(use_model, fake_db, manager_key):
 
 def test_approvals_are_off_without_a_configured_key():
     # Set the settings in the test itself, so a MANAGER_API_KEY in your .env can't change the result.
-    app.dependency_overrides[get_settings] = lambda: Settings(manager_api_key=None)
+    api.dependency_overrides[get_settings] = lambda: Settings(manager_api_key=None)
     res = client.post("/approve", json={"thread_id": "t-off", "approved": True}, headers={"X-Manager-Key": "anything"})
-    app.dependency_overrides.pop(get_settings, None)
+    api.dependency_overrides.pop(get_settings, None)
     assert res.status_code == 503

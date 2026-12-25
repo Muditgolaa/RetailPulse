@@ -20,6 +20,7 @@ from langgraph.types import Command
 
 from app.agent import build_agent
 from app.config import get_settings
+from app.db import WriteConflict
 from app.guardrails import checked_request, unverified_numbers
 from app.llm import get_chat_model
 from app.logs import request_id, setup_logging
@@ -99,6 +100,8 @@ async def run_agent(agent, graph_input, thread_id: str) -> ChatResponse:
         state = await agent.ainvoke(graph_input, run_config(thread_id))
     except GraphRecursionError:
         raise HTTPException(status_code=503, detail="The assistant couldn't finish that. Please ask in a simpler way.")
+    except WriteConflict:  # another approval, or a sale, changed the stock row first; nothing was ordered here
+        raise HTTPException(status_code=409, detail="The stock changed at the same moment, or this was already approved. Nothing was ordered by this request.")
     except Exception as err:  # timeouts, rate limits, network or database errors
         log.warning("agent failed", extra={"thread_id": thread_id, "error": type(err).__name__})
         raise HTTPException(status_code=503, detail="The assistant is unavailable right now. Please try again.") from err

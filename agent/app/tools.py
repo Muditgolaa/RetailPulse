@@ -18,7 +18,7 @@ StoreCode = Annotated[str, Field(pattern=r"^[A-Za-z]{3,5}\d{2}$", description="S
 # Stock rows with units sold in the last 14 full days, the same window as the Node.js dashboard.
 STOCK_SQL = """
     SELECT p.sku, p.name, s.code AS store, i."onHand", i.reserved, i."incomingQty", i."reorderPoint",
-           i."safetyStock", i."leadTimeDays",
+           i."safetyStock", i."leadTimeDays", i.version,
            COALESCE((SELECT SUM(qty) FROM sales_daily sd
                      WHERE sd."storeId" = i."storeId" AND sd."productId" = i."productId"
                        AND sd."saleDate" >= CURRENT_DATE - 14 AND sd."saleDate" < CURRENT_DATE), 0)::int AS sold
@@ -120,18 +120,21 @@ async def propose_reorder(sku: Sku, store_code: StoreCode) -> dict:
     if decision.get("quantity") != proposal["quantity"]:
         return {"status": "STALE", "proposal": proposal, "note": "Stock changed while waiting. Ask again for a fresh proposal."}
 
-    await place_reorder(proposal, decision.get("note"))
+    await place_reorder(proposal, rows[0]["version"], decision.get("note"))
     return {"status": "APPROVED", "proposal": proposal, "note": "Ordered: the units now show as incoming stock."}
 
 
-async def place_reorder(proposal: dict, note: str | None) -> None:
-    """Approval places the supplier order, like the Node.js dashboard: the units become incoming stock, and it's audited."""
+async def place_reorder(proposal: dict, version: int, note: str | None) -> None:
+    """Approval places the supplier order, like the Node.js dashboard: the units become incoming stock, and it's audited.
+    Every stock change raises the row's version, so "AND i.version" lets the write through only if nothing changed since
+    we read it. Two approvals at the same moment read the same version: the first one wins, the second gets WriteConflict."""
     await execute_all([
         (
             """UPDATE inventory i SET "incomingQty" = "incomingQty" + %s, version = version + 1, "updatedAt" = now()
                FROM products p, stores s
-               WHERE p.id = i."productId" AND s.id = i."storeId" AND p.sku = %s AND s.code = %s""",
-            (proposal["quantity"], proposal["sku"], proposal["store"]),
+               WHERE p.id = i."productId" AND s.id = i."storeId" AND p.sku = %s AND s.code = %s
+                 AND i.version = %s""",
+            (proposal["quantity"], proposal["sku"], proposal["store"], version),
         ),
         (
             """INSERT INTO audit_logs ("actorEmail", action, entity, "entityId", details)

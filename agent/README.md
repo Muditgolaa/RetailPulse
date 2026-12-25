@@ -23,7 +23,7 @@ flowchart LR
 |---|---|
 | **Tools, not guesses** | `search_policy` (vector search over the policy documents), `check_stock`, `propose_reorder`. The model picks tools; the code runs them with validated arguments. |
 | **Maths decides, AI describes** | Reorder quantities come from the same formula as the Node app's calculator. The model has no way to choose a number. |
-| **Human in the loop** | `propose_reorder` pauses the graph (`interrupt`). A manager approves or rejects through `POST /approve` (`X-Manager-Key`). Approval writes the incoming stock and an audit row in one transaction; a proposal whose stock changed meanwhile is refused as stale. |
+| **Human in the loop** | `propose_reorder` pauses the graph (`interrupt`). A manager approves or rejects through `POST /approve` (`X-Manager-Key`). Approval writes the incoming stock and an audit row in one transaction; a proposal whose stock changed meanwhile is refused as stale, and a version check on the stock row means two approvals at the same moment can't order twice. |
 | **Memory** | A LangGraph checkpointer saves every step per `thread_id`, in PostgreSQL (own `agent` schema), so conversations survive restarts. |
 | **Streaming** | `POST /chat/stream` sends tool events and text as Server-Sent Events. |
 | **Guardrails** | Prompt-injection check before the model; every number in a reply must appear in a tool result, or the response carries a warning. |
@@ -46,7 +46,7 @@ Open http://localhost:8000/docs.
 
 | Command | What it does |
 |---|---|
-| `.venv/bin/pytest -q` | 53 tests with a fake model and database (no key, no Docker needed) |
+| `.venv/bin/pytest -q` | 54 tests with a fake model and database (no key, no Docker needed) |
 | `.venv/bin/python -m evals.run` | The evals, against the real model and the local database |
 | `.venv/bin/python -m app.mcp_server` | The MCP server over stdio |
 | `docker build -t retailpulse-agent .` | The production image (~250 MB of memory in use) |
