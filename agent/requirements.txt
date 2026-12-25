@@ -1,0 +1,13 @@
+# Runtime: what the server and the Docker image need
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+langchain-groq==1.2.1
+langchain-core==1.9.2
+langgraph==1.2.25
+langgraph-checkpoint-postgres==3.2.1
+psycopg[binary]==3.3.9
+psycopg-pool==3.3.3
+fastembed==0.9.1
+mcp==2.3.0

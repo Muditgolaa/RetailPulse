@@ -1,0 +1,4 @@
+# Everything in requirements.txt, plus test tools (not installed in the Docker image)
+-r requirements.txt
+pytest==9.2.0
+httpx==0.29.0
