@@ -314,7 +314,7 @@ A separate service in [`agent/`](agent/README.md) for store staff, built with **
 - **Calculated quantities:** reorder amounts come from a fixed formula, never from the model.
 - **Also included:** conversation memory, streaming replies, guardrails, an MCP server, and an evaluation suite.
 
-Its 53 tests run in GitHub Actions on every push. The agent currently runs locally through its own API; it is not part of the live demo or connected to the web interface.
+Its 54 tests run in GitHub Actions on every push. The agent currently runs locally through its own API; it is not part of the live demo or connected to the web interface.
 
 See [agent/README.md](agent/README.md) for setup, architecture, and API details.
 
@@ -535,7 +535,7 @@ An order that crosses a threshold upgrades the customer in the same transaction.
 
 ## 🧪 Testing
 
-The project uses **Vitest** and **Supertest**: 190 backend tests in 14 files. The Python agent has 53 more in `agent/tests`, run with pytest.
+The project uses **Vitest** and **Supertest**: 190 backend tests in 14 files. The Python agent has 54 more in `agent/tests`, run with pytest.
 
 ```bash
 # Backend tests and type checking
