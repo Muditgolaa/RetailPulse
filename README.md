@@ -15,11 +15,12 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![pgvector](https://img.shields.io/badge/pgvector-336791?style=flat-square)
 ![Prisma](https://img.shields.io/badge/Prisma_7-2D3748?style=flat-square&logo=prisma&logoColor=white)
+![Python](https://img.shields.io/badge/Python_3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Groq](https://img.shields.io/badge/Groq_LLM-F55036?style=flat-square)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-189_passing-2ea44f?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-190_passing-2ea44f?style=flat-square)
 
-[Features](#features) · [Screenshots](#screenshots) · [Architecture](#architecture) · [Workflows](#workflows) · [Getting Started](#getting-started) · [API](#api) · [Testing](#testing)
+[Features](#features) · [Screenshots](#screenshots) · [Architecture](#architecture) · [Workflows](#workflows) · [Python Agent](#python-agent) · [Getting Started](#getting-started) · [API](#api) · [Testing](#testing)
 
 </div>
 
@@ -302,6 +303,21 @@ sequenceDiagram
     API-->>C: Answer + tools used
 ```
 
+<a id="python-agent"></a>
+
+## 🐍 Python Agent Service
+
+A separate service in [`agent/`](agent/README.md) for store staff, built with **FastAPI** and **LangGraph** on the same PostgreSQL database.
+
+- **Answers through tools:** looks up live stock and searches store policies instead of guessing.
+- **Manager-approved reorders:** the agent pauses until a manager decides, then re-checks stock before writing the order and audit record in one transaction.
+- **Calculated quantities:** reorder amounts come from a fixed formula, never from the model.
+- **Also included:** conversation memory, streaming replies, guardrails, an MCP server, and an evaluation suite.
+
+Its 53 tests run in GitHub Actions on every push. The agent currently runs locally through its own API; it is not part of the live demo or connected to the web interface.
+
+See [agent/README.md](agent/README.md) for setup, architecture, and API details.
+
 ## 🧰 Tech Stack
 
 | Layer | Technologies |
@@ -315,10 +331,12 @@ sequenceDiagram
 | **ORM** | Prisma 7 |
 | **Database** | PostgreSQL 16, pgvector |
 | **AI** | Groq API |
+| **Python Agent** | Python 3.12, FastAPI, LangGraph, MCP |
 | **Embeddings** | all-MiniLM-L6-v2 |
 | **Authentication** | JWT, bcrypt |
-| **Testing** | Vitest, Supertest |
+| **Testing** | Vitest, Supertest, pytest |
 | **Infrastructure** | Docker, Docker Compose |
+| **CI** | GitHub Actions (agent tests) |
 | **Deployment** | Docker, Render, Neon PostgreSQL |
 
 <a id="getting-started"></a>
@@ -517,7 +535,7 @@ An order that crosses a threshold upgrades the customer in the same transaction.
 
 ## 🧪 Testing
 
-The project uses **Vitest** and **Supertest**: 189 backend tests in 14 files.
+The project uses **Vitest** and **Supertest**: 190 backend tests in 14 files. The Python agent has 53 more in `agent/tests`, run with pytest.
 
 ```bash
 # Backend tests and type checking
@@ -549,6 +567,7 @@ The application deploys as a single Docker image.
 - **Database:** Neon PostgreSQL with pgvector
 - **Backend:** Express serves the API and built frontend from the same origin
 - **Migrations:** Prisma `migrate deploy` during production startup
+- **CI/CD:** Render deploys `main` only after the GitHub Actions checks pass
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment instructions.
 
@@ -556,6 +575,11 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment instructions.
 
 ```text
 RetailPulse/
+├── .github/workflows/
+├── agent/
+│   ├── app/
+│   ├── evals/
+│   └── tests/
 ├── backend/
 │   ├── prisma/
 │   ├── knowledge/

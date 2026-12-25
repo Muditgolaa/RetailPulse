@@ -7,7 +7,7 @@ services:
     plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health/live # no database query, so Neon can sleep between visitors
-    autoDeploy: true
+    autoDeployTrigger: checksPass # deploy main only after GitHub Actions passes
     envVars:
       - key: DATABASE_URL
         sync: false # set in the dashboard
