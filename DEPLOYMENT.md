@@ -7,7 +7,7 @@ The steps below use two free tiers:
 | Part | Service | Why |
 |---|---|---|
 | Database | [Neon](https://neon.tech) | Free PostgreSQL that supports `pgvector`, with no expiry |
-| App | [Render](https://render.com) web service (Docker) | Builds the `Dockerfile` from GitHub and redeploys on every push to `main` |
+| App | [Render](https://render.com) web service (Docker) | Builds the `Dockerfile` from GitHub and redeploys `main` after the GitHub Actions checks pass |
 
 Any host that runs a Docker image and any PostgreSQL 16+ database with `pgvector` will also work.
 
